@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}My Notes{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+```
+<h1 class="mb-4">📚 My Notes</h1>
+
+<!-- 🔍 SEARCH BAR -->
+<form method="POST" action="/search" class="mb-4 d-flex">
+    <input type="text" name="query" class="form-control me-2"
+           placeholder="Search notes..." required>
+    <button type="submit" class="btn btn-primary">🔍</button>
+    <a href="/viewall" class="btn btn-secondary ms-2">Reset</a>
+</form>
+
+<!-- 🔍 SEARCH RESULT TEXT -->
+{% if search_query %}
+    <div class="alert alert-info">
+        Showing results for: <b>{{ search_query }}</b>
+    </div>
+{% endif %}
+
+{% if notes %}
+    {% for note in notes %}
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h4 class="card-title">
+                💜 {{ note.title }}
+            </h4>
+
+            <p class="card-text mt-3">
+                {{ note.content }}
+            </p>
+
+            <div class="mt-4">
+
+                <a href="{{ url_for('updatenote', note_id=note.id) }}"
+                   class="btn btn-warning">
+                    ✏️ Edit
+                </a>
+
+                <form action="{{ url_for('deletenote', note_id=note.id) }}"
+                      method="POST"
+                      style="display:inline;">
+                    <button type="submit" class="btn btn-danger">
+                        🗑️ Delete
+                    </button>
+                </form>
+
+                <a href="{{ url_for('viewnotes', note_id=note.id) }}"
+                   class="btn btn-info">
+                    👀 View
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+{% else %}
+
+    <div class="alert alert-info text-center p-4">
+        🌷 No notes found! <br>
+        Try searching something else or create a new note ✨💜
+    </div>
+
+{% endif %}
+```
+
+</div>
+
+{% endblock %}
